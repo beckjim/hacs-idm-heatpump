@@ -215,7 +215,7 @@ class ValveStateStorageBypass(_SensorEnum):
 # Base component constants
 NAME = "IDM Heat Pump"
 MANUFACTURER = "IDM"
-MODEL_MAIN = "Navigator 2.0"
+MODEL_MAIN = "Navigator 10"
 MODEL_ZONE = "Navigator Pro Einzelraumregelung"
 DOMAIN = "idm_heatpump"
 DOMAIN_DATA = f"{DOMAIN}_data"
@@ -234,7 +234,7 @@ SERVICE_SET_SYSTEM_STATUS = "set_system_status"
 # Limits
 MIN_REFRESH_INTERVAL = {"hours": 0, "minutes": 1, "seconds": 0}
 MAX_ZONE_COUNT = 10
-MAX_ROOM_COUNT = 8
+MAX_ROOM_COUNT = 6
 
 # Configuration and options
 CONF_ENABLED = "enabled"
@@ -247,7 +247,6 @@ OPT_REQUEST_TIMEOUT = "request_timeout"
 OPT_HEATING_CIRCUITS = "heating_circuits"
 OPT_ZONE_COUNT = "zone_count"
 OPT_ZONE_ROOM_COUNT = [f"zone_{i}_room_count" for i in range(MAX_ZONE_COUNT)]
-OPT_ZONE_ROOM_9_RELAY = [f"zone_{i}_room_9_relay" for i in range(MAX_ZONE_COUNT)]
 OPT_READ_WITHOUT_GROUPS = "read_without_groups"
 OPT_MAX_POWER_USAGE = "max_power_usage"
 

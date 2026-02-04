@@ -26,7 +26,6 @@ from .const import (
     OPT_REFRESH_INTERVAL,
     OPT_REQUEST_TIMEOUT,
     OPT_ZONE_COUNT,
-    OPT_ZONE_ROOM_9_RELAY,
     OPT_ZONE_ROOM_COUNT,
     STARTUP_MESSAGE_TEMPLATE,
 )
@@ -70,7 +69,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
             ZoneModule(
                 index=i,
                 room_count=entry.options.get(OPT_ZONE_ROOM_COUNT[i], 1),
-                room_9_relay=entry.options.get(OPT_ZONE_ROOM_9_RELAY[i], False),
             )
             for i in range(zone_count)
         ],
