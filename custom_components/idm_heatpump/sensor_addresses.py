@@ -522,7 +522,7 @@ def heating_circuit_sensors(circuit: HeatingCircuit) -> list[IdmSensorAddress]:
 T = TypeVar("T")
 
 ZONE_OFFSETS = [2000 + 65 * i for i in range(10)]
-ROOM_OFFSETS = [2 + 7 * i for i in range(8)]
+ROOM_OFFSETS = [2 + 7 * i for i in range(6)]
 
 
 @dataclass
@@ -531,20 +531,18 @@ class ZoneModule:
 
     index: int
     room_count: int
-    room_9_relay: bool
 
-    def __init__(self, index: int, room_count: int, room_9_relay: bool):
+    def __init__(self, index: int, room_count: int):
         """Initialize zone module."""
 
         if index < 0 or index > 9:
             raise ValueError("zone index out of range")
 
-        if room_count < 1 or room_count > 8:
+        if room_count < 1 or room_count > 6:
             raise ValueError("room count out of range")
 
         self.index = index
         self.room_count = room_count
-        self.room_9_relay = room_9_relay
 
     def sensors(self) -> list[IdmSensorAddress]:
         """Get data for zone module sensors."""
@@ -602,7 +600,7 @@ class ZoneModule:
     def binary_sensors(self) -> list[IdmBinarySensorAddress]:
         """Get data for zone module binary sensors."""
 
-        sensors = [
+        return [
             IdmBinarySensorAddress(
                 address=ZONE_OFFSETS[self.index] + 1,
                 name=f"zone_{self.index+1}_dehumidifier",
@@ -615,16 +613,6 @@ class ZoneModule:
                 for room in range(self.room_count)
             ],
         ]
-
-        if self.room_9_relay:
-            sensors.append(
-                IdmBinarySensorAddress(
-                    address=ZONE_OFFSETS[self.index] + 64,
-                    name=f"zone_{self.index+1}_room_9_relay",
-                )
-            )
-
-        return sensors
 
 
 SENSOR_ADDRESSES: dict[str, IdmSensorAddress] = {
@@ -1437,7 +1425,7 @@ SENSOR_NAMES: dict[int, str] = {
             (ZONE_OFFSETS[zone] + 1, f"Zonenmodul {zone+1} Entfeuchtungsausgang"),
             *[
                 rn
-                for room in range(8)
+                for room in range(6)
                 for rn in [
                     (
                         ZONE_OFFSETS[zone] + ROOM_OFFSETS[room],
@@ -1461,7 +1449,6 @@ SENSOR_NAMES: dict[int, str] = {
                     ),
                 ]
             ],
-            (ZONE_OFFSETS[zone] + 64, f"Zonenmodul {zone+1} Raum 9 Status Relais"),
         ]
     ),
 }
