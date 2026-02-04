@@ -27,6 +27,7 @@ from pymodbus.client.mixin import ModbusClientMixin
 
 from .const import (
     CONF_DISPLAY_NAME,
+    MAX_ROOM_COUNT,
     NAME_POWER_USAGE,
     ActiveCircuitMode,
     CircuitMode,
@@ -522,7 +523,7 @@ def heating_circuit_sensors(circuit: HeatingCircuit) -> list[IdmSensorAddress]:
 T = TypeVar("T")
 
 ZONE_OFFSETS = [2000 + 65 * i for i in range(10)]
-ROOM_OFFSETS = [2 + 7 * i for i in range(6)]
+ROOM_OFFSETS = [2 + 7 * i for i in range(MAX_ROOM_COUNT)]
 
 
 @dataclass
@@ -538,7 +539,7 @@ class ZoneModule:
         if index < 0 or index > 9:
             raise ValueError("zone index out of range")
 
-        if room_count < 1 or room_count > 6:
+        if room_count < 1 or room_count > MAX_ROOM_COUNT:
             raise ValueError("room count out of range")
 
         self.index = index
@@ -1425,7 +1426,7 @@ SENSOR_NAMES: dict[int, str] = {
             (ZONE_OFFSETS[zone] + 1, f"Zonenmodul {zone+1} Entfeuchtungsausgang"),
             *[
                 rn
-                for room in range(6)
+                for room in range(MAX_ROOM_COUNT)
                 for rn in [
                     (
                         ZONE_OFFSETS[zone] + ROOM_OFFSETS[room],
